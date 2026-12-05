@@ -49,6 +49,38 @@ export function HomeView() {
         </a>
       </section>
 
+      <section className="wf-section" id="wrap26" aria-label="2026 Wrap">
+        <div className="wrap">
+          <a className="wf reveal" href="/wrap">
+            <span className="wf-copy">
+              <span className="wf-kicker">
+                <span className="pulse" aria-hidden />
+                New · 2026 in review
+              </span>
+              <span className="wf-title">
+                Wrap<em>.2026</em>
+              </span>
+              <span className="wf-text">
+                A short slide story of the year: what I shipped, the numbers behind it, and the rooms I showed up in.
+              </span>
+              <span className="wf-stats">
+                <span>51 migrations</span>
+                <span>4 projects</span>
+                <span>10+ events</span>
+              </span>
+              <span className="wf-cta">
+                Open the slides <span className="arrow">→</span>
+              </span>
+            </span>
+            <span className="wf-photos" aria-hidden>
+              <img src="/events/dnice-26-main-hall.jpg" alt="" loading="lazy" />
+              <img src="/events/monad-blitz-abuja-poster.jpg" alt="" loading="lazy" />
+              <img src="/events/monad-blitz-abuja-venue.jpg" alt="" loading="lazy" />
+            </span>
+          </a>
+        </div>
+      </section>
+
       <section className="section" id="about">
         <div className="wrap about">
           <div className="about-sticky reveal">

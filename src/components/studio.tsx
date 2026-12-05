@@ -283,6 +283,11 @@ export function Studio({ children }: { children: ReactNode }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="/wrap" className="nav-wrap">
+                  Wrap ’26
+                </a>
+              </li>
             </ul>
           </nav>
           <div className="nav-tools">
@@ -362,6 +367,12 @@ export function Studio({ children }: { children: ReactNode }) {
               </a>
             </li>
           ))}
+          <li>
+            <a href="/wrap">
+              2026 Wrap
+              <span>05</span>
+            </a>
+          </li>
         </ul>
       </dialog>
 
@@ -429,6 +440,16 @@ export function Studio({ children }: { children: ReactNode }) {
             <Command.Item onSelect={() => go("work")}>Work</Command.Item>
             <Command.Item onSelect={() => go("skills")}>Skills</Command.Item>
             <Command.Item onSelect={() => go("contact")}>Contact</Command.Item>
+            <Command.Item
+              value="2026 Wrap slides"
+              onSelect={() => {
+                setSearch(false);
+                window.location.assign("/wrap");
+              }}
+            >
+              2026 Wrap
+              <small>Slides</small>
+            </Command.Item>
           </Command.Group>
           <Command.Group heading="Projects">
             {PROJECTS.map((project) => (
