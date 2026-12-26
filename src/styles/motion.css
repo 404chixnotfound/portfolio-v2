@@ -1,0 +1,70 @@
+/*
+ * Three gestures, each with one job:
+ *   roll    colour covers a surface (buttons, rows, rooms, theme, page change)
+ *   rebuild type changes proportion as it is scrolled into place
+ *   strike  the old answer is crossed out before the new one appears
+ */
+.js .reveal { transition: opacity 0.6s, translate 0.9s var(--settle); }
+.js .reveal:not(.in) { opacity: 0; translate: 0 1.6rem; }
+
+.js .log-row.reveal { transition: none; }
+.js .log-row.reveal:not(.in) { opacity: 1; translate: none; }
+.js .log-old::after { transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.55s 0.15s var(--roll); }
+.js .log-row.in .log-old::after { transform: none; }
+.js .log-new { clip-path: inset(-0.1em 100% -0.1em 0); transition: clip-path 0.8s 0.5s var(--roll); }
+.js .log-row.in .log-new { clip-path: inset(-0.1em -0.1em -0.1em 0); }
+
+.js .room-title.reveal { transition: none; }
+.js .room-title.reveal:not(.in) { opacity: 1; translate: none; }
+.js .guess .slot i { opacity: 0; translate: 0 0.18em; transition: opacity 0.2s, translate 0.45s var(--settle); transition-delay: calc(0.5s + var(--k) * 0.16s); }
+.js .in .guess .slot i { opacity: 1; translate: none; }
+.js .in .guess .slot::after { scale: 1 0; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .widen { animation: widen linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
+    .tighten { animation: raise linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .wrapband-photos li { animation: drift linear both; animation-timeline: view(block); animation-range: cover; }
+    .case-media .shot:not(.film):not(:has(+ .caption)) { animation: hang linear both; animation-timeline: view(); animation-range: exit; }
+  }
+}
+@keyframes widen { from { font-stretch: 62%; } to { font-stretch: 125%; } }
+@keyframes raise { from { transform: scaleY(0.42); } to { transform: none; } }
+@keyframes drift { from { translate: 7vw 0; } to { translate: -7vw 0; } }
+@keyframes hang { to { translate: 0 2.5rem; } }
+
+.hero-copy, .hero-hint { animation: settle-in 0.9s 0.35s var(--settle) both; }
+.case-hero h1 { animation: rise-in 0.9s 0.08s var(--settle) both; }
+.case-intro, .case-bar { animation: fade 0.6s 0.35s both; }
+.case-media { animation: settle-in 1s 0.2s var(--settle) both; }
+
+@keyframes settle-in { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes rise-in { from { clip-path: inset(0 0 100% 0); translate: 0 0.35em; } to { clip-path: inset(-10% -10% -10% -10%); translate: none; } }
+@keyframes lift { from { opacity: 0; margin-bottom: -1rem; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 120; } }
+@keyframes roll-down {
+  0% { background-size: 100% 0; background-position: 0 0; }
+  45%, 55% { background-size: 100% 100%; background-position: 0 0; }
+  56% { background-position: 0 100%; }
+  100% { background-size: 100% 0; background-position: 0 100%; }
+}
+@keyframes wipe-in { from { transform: translateY(104%); } to { transform: none; } }
+@keyframes wipe-out { from { transform: none; } to { transform: translateY(-104%); } }
+@keyframes wobble { 20% { transform: scale(1.03, 0.97) skewX(-2deg); } 45% { transform: scale(0.985, 1.02) skewX(1.4deg); } 70% { transform: scale(1.01, 0.992) skewX(-0.6deg); } }
+@keyframes refuse { 25% { translate: -8px 0; } 60% { translate: 6px 0; } }
+@keyframes jelly { 0%, 100% { transform: none; } 30% { transform: scale(1.012, 0.988) rotate(-0.25deg); } 60% { transform: scale(0.99, 1.012) rotate(0.25deg); } }
+html.jelly .page { animation: jelly 0.48s 4; }
+
+/* Theme change: the page is repainted from the top. */
+html.repainting::view-transition-old(root) { animation: none; }
+html.repainting::view-transition-new(root) { animation: repaint 0.95s var(--roll) both; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal:not(.in) { opacity: 1; translate: none; }
+  .js .log-old::after { transform: none; }
+  .js .log-new { clip-path: none; }
+  .js .guess .slot i { opacity: 1; translate: none; }
+}

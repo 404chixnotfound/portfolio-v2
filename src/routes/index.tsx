@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomeView } from "@/components/home-view";
+import { HOME_SCHEMA, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Chix.dev — A software developer’s portfolio" },
-      {
-        name: "description",
-        content:
-          "Software developer in Abuja crafting games, web apps, and on-chain tools. Selected work: CreatorVerse NG, HangMan GO!, CampusPredict, Melon Jelly.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Chix.dev — Renovating technology",
+      description:
+        "Chix is a software developer in Abuja who strips familiar software down and rebuilds it: web platforms, games and on-chain apps. Open to work.",
+      path: "/",
+      schema: HOME_SCHEMA,
+    }),
   component: HomeView,
 });

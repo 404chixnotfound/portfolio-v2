@@ -1,0 +1,43 @@
+.wrapband {
+  --ink: #1b1210;
+  --bg: #f6f1e8;
+  --fill: #f6f1e8;
+  --on-fill: #1b1210;
+  position: relative;
+  padding: calc(26px + 3rem) 0 calc(3rem + 26px);
+  margin-bottom: -26px;
+  overflow: hidden;
+  background: var(--vermilion);
+  color: var(--ink);
+  clip-path: var(--torn-3);
+}
+.wrapband-top { display: grid; gap: 1.5rem; padding-inline: var(--pad); }
+.wrapband h2 { font-size: 30vw; font-weight: 800; font-stretch: 62%; line-height: 0.76; letter-spacing: -0.02em; text-transform: uppercase; }
+.wrapband h2 span { display: block; color: #f6f1e8; }
+.wrapband-copy { display: grid; justify-items: start; gap: 1.4rem; }
+.wrapband-copy p { max-width: 30ch; font-size: clamp(1.35rem, 1.85vw, 2.1rem); font-weight: 500; line-height: 1.16; letter-spacing: -0.02em; }
+.wrapband-photos {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 3rem var(--pad) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+}
+.wrapband-photos::-webkit-scrollbar { display: none; }
+.wrapband-photos li { flex: none; scroll-snap-align: start; }
+.wrapband-photos img { display: block; width: auto; height: clamp(13rem, 25vw, 27rem); }
+.wrapband-photos li:nth-child(even) img { height: clamp(16rem, 32vw, 34rem); }
+.wrapband-photos figcaption { padding-top: 0.55rem; font-size: 0.98rem; font-weight: 500; }
+.wrapband-numbers { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem; padding: 2rem var(--pad) 0; }
+.wrapband-numbers div { display: flex; flex-direction: column-reverse; }
+.wrapband-numbers dd { font-size: clamp(4.4rem, 13vw, 14rem); font-weight: 800; font-stretch: 62%; line-height: 0.82; letter-spacing: -0.02em; }
+.wrapband-numbers dt { font-weight: 500; font-size: clamp(1rem, 1.4vw, 1.4rem); }
+@media (min-width: 900px) {
+  .wrapband-top { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 3rem; }
+  .wrapband h2 { font-size: 20.5vw; white-space: nowrap; }
+  .wrapband h2 span { display: inline; }
+  .wrapband-copy { padding-bottom: 0.4rem; }
+}

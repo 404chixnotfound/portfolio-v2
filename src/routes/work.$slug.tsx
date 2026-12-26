@@ -1,19 +1,27 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { getProject } from "@/lib/content";
+import { pageHead, projectSchema } from "@/lib/seo";
 import { MissingWork, WorkView } from "@/components/work-view";
 
 export const Route = createFileRoute("/work/$slug")({
   head: ({ params }) => {
     const project = getProject(params.slug);
-    return {
-      meta: [
-        { title: project ? `${project.title} — Chix.dev` : "Not found — Chix.dev" },
-        {
-          name: "description",
-          content: project?.description ?? "That project isn’t on the shelf.",
-        },
-      ],
-    };
+    if (!project) {
+      return {
+        meta: [
+          { title: "Not found — Chix.dev" },
+          { name: "description", content: "That project isn’t on the shelf." },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
+    return pageHead({
+      title: `${project.title}, ${project.kind.replace(/^[A-Z](?=[a-z]+ )/, (l) => l.toLowerCase())} — Chix.dev`,
+      description: project.description,
+      path: `/work/${project.slug}`,
+      type: "article",
+      schema: projectSchema(project),
+    });
   },
   loader: ({ params }) => {
     if (!getProject(params.slug)) throw notFound();
@@ -27,5 +35,5 @@ function WorkRoute() {
   const { slug } = Route.useParams();
   const project = getProject(slug);
   if (!project) return <MissingWork />;
-  return <WorkView project={project} />;
+  return <WorkView key={slug} project={project} />;
 }

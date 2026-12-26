@@ -1,0 +1,92 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--nav-h) + 0.25rem) var(--pad) 1.5rem;
+}
+.wordmark { position: relative; }
+.hero .wordmark { flex: 1 1 auto; min-height: 21rem; max-height: 27rem; }
+.wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flakes { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 11rem); z-index: 3; pointer-events: none; }
+.framing { position: absolute; inset: 0; width: 100%; height: 100%; }
+.framing path { fill: none; stroke: var(--coat-line); vector-effect: non-scaling-stroke; }
+.framing-fill { stroke-width: 1.5; }
+.framing .framing-line { stroke-width: 0.75; opacity: 0.55; }
+.framing-line-up { display: none; }
+.is-painted .framing { display: none; }
+.is-flat .framing-fill { fill: var(--coat-1); }
+.is-flat .framing-line { display: none; }
+.wordmark.is-live { touch-action: pan-y; }
+
+/* The scraper: replaces the pointer on the letters only. */
+.blade { position: absolute; left: 0; top: 0; z-index: 4; width: 0; height: 0; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.blade[data-on] { opacity: 1; }
+.blade::before, .blade::after { content: ""; position: absolute; }
+.blade::before { left: -4px; top: -38px; width: 8px; height: 76px; background: var(--vermilion); box-shadow: 0 0 0 1.5px var(--bg); }
+.blade::after { left: -40px; top: -6px; width: 34px; height: 12px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .wordmark.is-live.is-painted { cursor: none; }
+}
+
+.hero-hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--mid);
+}
+.hero-hint b { font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
+.for-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .for-mouse { display: inline; } .for-touch { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-hint { visibility: hidden; } }
+
+.hero-copy { display: grid; gap: 1.4rem; padding-top: 1.5rem; }
+.hero-line {
+  max-width: 24ch;
+  font-size: clamp(1.7rem, 7.2vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+.nowrap { white-space: nowrap; }
+.hero-line em { line-height: 0.8; font-size: 1.08em; letter-spacing: -0.02em; color: var(--accent); }
+.hero-side { display: grid; gap: 1.25rem; align-content: end; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; font-size: 0.98rem; color: var(--mid); }
+.open-dot { display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.45rem; border-radius: 50%; background: #2c8a5c; }
+.scroll-cue { display: none; }
+
+@media (min-width: 760px) {
+  .framing-stacked { display: none; }
+  .framing-line-up { display: block; }
+  .hero .wordmark { max-height: 44rem; }
+  .hero-copy { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem; padding-top: 2.2rem; }
+  .hero-line { font-size: clamp(1.9rem, 3.05vw, 3.6rem); max-width: 30ch; }
+  .hero-side { justify-items: end; padding-right: 4.5rem; }
+  .hero-actions { justify-content: flex-end; }
+  .hero-meta { justify-content: flex-end; }
+  .scroll-cue {
+    position: absolute;
+    right: var(--pad);
+    bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    writing-mode: vertical-rl;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.94rem;
+  }
+  /* A roller loaded with paint, running down the wall. */
+  .scroll-cue::after {
+    content: "";
+    width: 0.8rem;
+    height: 3.6rem;
+    background: linear-gradient(var(--vermilion) 0 0) 0 0 / 100% 100% no-repeat, var(--line);
+    animation: roll-down 2.6s var(--roll) infinite;
+  }
+}
