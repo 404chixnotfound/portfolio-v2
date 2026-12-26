@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ProjectLink } from "@/components/project-link";
 import { PROJECTS, type Project } from "@/lib/content";
@@ -72,10 +73,20 @@ export function Work() {
 
 function Room({ project }: { project: Project }) {
   const live = project.links[0];
+  const room = useRef<HTMLElement>(null);
+  // Phone rooms can be taller than the screen: the stylesheet needs the height
+  // to let each one scroll through before it sticks.
+  useEffect(() => {
+    const el = room.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => el.style.setProperty("--room-h", `${el.offsetHeight}px`));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return (
     <>
       <span id={`room-${project.slug}`} className="room-anchor" />
-      <article className={`room room-${project.tone} tone-${project.tone}`}>
+      <article ref={room} className={`room room-${project.tone} tone-${project.tone}`}>
         <ProjectLink slug={project.slug} className="room-media" label={`${project.title} case study`}>
           <img
             src={project.thumb}

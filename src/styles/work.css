@@ -98,6 +98,11 @@
 @media (min-width: 900px) and (min-height: 640px) {
   .room { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 }
+/* On phones a room sticks once its last line has reached the bottom of the screen. */
+@media (max-width: 899px) {
+  .room { min-height: 100svh; align-content: start; }
+  .room[style*="--room-h"] { position: sticky; top: min(0px, calc(100svh - var(--room-h))); }
+}
 .room-mj { --wall: #e9e8e5; --on-wall: #1b1917; }
 .room-mj .room-title { color: var(--tone); }
 .room-mj .room-media img {
