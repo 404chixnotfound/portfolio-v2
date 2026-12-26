@@ -379,8 +379,12 @@ h1,h2,h3,.num,.mega,.fb strong,.menu-links button,.logo{font-stretch:62%}
 #next::before,#copy::before,.hero-actions .btn:first-child::before{background:var(--bg)}
 .nav,.foot{background:var(--bg);backdrop-filter:none}
 .logo{font-family:var(--sans);font-size:1.7rem;letter-spacing:0;line-height:1}
-.logo i{display:inline-block;width:.24em;height:.24em;margin-left:.06em;background:var(--accent)}
 .logo small{font-family:var(--mono);font-size:.75rem;text-transform:none;font-weight:400}
+.logo{display:inline-flex;align-items:center;min-height:2.75rem}
+.logo-mark{width:4.25rem;height:1.5rem;fill:currentColor;overflow:visible}
+.logo-mark .dot{fill:var(--accent)}
+body{font-size:1.0625rem;line-height:1.5}
+.lede{letter-spacing:-.015em}
 .switch,:root[data-theme="dark"] .switch{width:1.4rem;height:1.4rem;border:0;border-radius:0;background:none}
 .switch::after{content:"";position:absolute;left:6px;top:6px;width:1rem;height:1rem;background:var(--accent)}
 .switch i,:root[data-theme="dark"] .switch i{top:0;left:0;width:1rem;height:1rem;border-radius:0;background:var(--ink);transform:none;z-index:1}
@@ -396,7 +400,7 @@ h1,h2,h3,.num,.mega,.fb strong,.menu-links button,.logo{font-stretch:62%}
 <div class="app" data-c="blue">
   <header class="nav">
     <div class="nav-bar">
-      <a class="logo" href="/" aria-label="Chix.dev portfolio, home">CHIX<i></i><small>/ wrap&nbsp;2026</small></a>
+      <a class="logo" href="/" aria-label="Chix.dev portfolio, home"><svg aria-hidden="true" focusable="false" class="logo-mark" viewBox="0 0 68 24" aria-hidden="true"><path d="M6.27 0H9.4A6.27 6.27 0 0 1 15.67 6.27V9.24H9.17V4.8H6.5V19.2H9.17V14.76H15.67V17.73A6.27 6.27 0 0 1 9.4 24H6.27A6.27 6.27 0 0 1 0 17.73V6.27A6.27 6.27 0 0 1 6.27 0Z" fill-rule="evenodd"></path><path d="M16.69 0L23.5 0L23.5 9.84L26.17 9.84L26.17 0L32.98 0L32.98 24L26.17 24L26.17 14.16L23.5 14.16L23.5 24L16.69 24Z" fill-rule="evenodd"></path><path d="M34 0L41.52 0L41.52 24L34 24Z" fill-rule="evenodd"></path><path d="M42.54 0L49.56 0L51.31 7.92L53.07 0L60.09 0L60.09 4.8L56.58 12L60.09 19.2L60.09 24L53.07 24L51.31 16.08L49.56 24L42.54 24L42.54 19.2L46.05 12L42.54 4.8Z" fill-rule="evenodd"></path><path d="M61.11 17.11L68 17.11L68 24L61.11 24Z" fill-rule="evenodd" class="dot"></path></svg><small>/ wrap&nbsp;2026</small></a>
       <div class="nav-tools">
         <span class="counter" aria-live="polite"><b id="cur">01</b> / <span id="tot">12</span></span>
         <button class="tbtn" id="open-menu" type="button" aria-haspopup="dialog">Index</button>
@@ -643,7 +647,7 @@ h1,h2,h3,.num,.mega,.fb strong,.menu-links button,.logo{font-stretch:62%}
 </div>
 
 <dialog class="menu" data-c="ink" id="menu" aria-label="Slide index">
-  <div class="menu-top"><span class="logo">CHIX<i></i></span><button class="tbtn" type="button" id="close-menu">Close ✕</button></div>
+  <div class="menu-top"><span class="logo"><svg aria-hidden="true" focusable="false" class="logo-mark" viewBox="0 0 68 24" aria-hidden="true"><path d="M6.27 0H9.4A6.27 6.27 0 0 1 15.67 6.27V9.24H9.17V4.8H6.5V19.2H9.17V14.76H15.67V17.73A6.27 6.27 0 0 1 9.4 24H6.27A6.27 6.27 0 0 1 0 17.73V6.27A6.27 6.27 0 0 1 6.27 0Z" fill-rule="evenodd"></path><path d="M16.69 0L23.5 0L23.5 9.84L26.17 9.84L26.17 0L32.98 0L32.98 24L26.17 24L26.17 14.16L23.5 14.16L23.5 24L16.69 24Z" fill-rule="evenodd"></path><path d="M34 0L41.52 0L41.52 24L34 24Z" fill-rule="evenodd"></path><path d="M42.54 0L49.56 0L51.31 7.92L53.07 0L60.09 0L60.09 4.8L56.58 12L60.09 19.2L60.09 24L53.07 24L51.31 16.08L49.56 24L42.54 24L42.54 19.2L46.05 12L42.54 4.8Z" fill-rule="evenodd"></path><path d="M61.11 17.11L68 17.11L68 24L61.11 24Z" fill-rule="evenodd" class="dot"></path></svg></span><button class="tbtn" type="button" id="close-menu">Close ✕</button></div>
   <ul class="menu-links" id="menu-links"></ul>
 </dialog>
 <dialog class="lb" id="lb" aria-label="Event photo viewer">
