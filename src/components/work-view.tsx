@@ -1,97 +1,96 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Link2, Play } from "lucide-react";
 import { useState } from "react";
+import { Exhibit } from "@/components/exhibits";
+import { ProjectLink } from "@/components/project-link";
 import type { Block, Project } from "@/lib/content";
 import { nextProject } from "@/lib/content";
-import { ProjectLink, useStudio } from "@/components/studio";
+import { useStudio } from "@/lib/studio-context";
 
 export function WorkView({ project }: { project: Project }) {
   const next = nextProject(project.slug);
-  const { toast } = useStudio();
+  const { copy } = useStudio();
+  const [overview, ...blocks] = project.blocks;
   return (
     <main id="main" className={`case tone-${project.tone}`}>
       <header className="case-hero">
-        <div className="wrap">
+        <div className="case-bar">
           <Link to="/" hash="work" className="back">
-            ← All projects
+            <ArrowLeft aria-hidden /> All projects
           </Link>
-          <p className="kicker">
-            {project.index} — {project.kind}
+          <p>
+            {project.kind}
             {project.badge ? <span className="badge">{project.badge}</span> : null}
           </p>
-          <h1>{project.title}</h1>
-          <p className="tagline">{project.tagline}</p>
-          {project.links[0] ? (
-            <div className="case-actions">
-              <a className="btn" href={project.links[0].href} target="_blank" rel="noreferrer">
-                {project.links[0].label} <span className="arrow">↗</span>
-              </a>
-            </div>
-          ) : null}
         </div>
-        <p className="ghost-index" aria-hidden>
-          {project.index}
-        </p>
+        <h1>{project.title}</h1>
+        <div className="case-intro">
+          <p className="tagline">{project.tagline}</p>
+          <div className="case-actions">
+            {project.links.map((link, i) => (
+              <a key={link.href} className={i ? "btn" : "btn solid"} href={link.href} target="_blank" rel="noreferrer">
+                {link.label} <ArrowUpRight aria-hidden />
+              </a>
+            ))}
+          </div>
+        </div>
       </header>
 
-      <div className="wrap case-media">
+      <div className={`case-media is-${project.media.kind === "video" ? "wide" : project.media.ratio}`}>
         <Media project={project} />
         {project.caption ? <p className="caption">{project.caption}</p> : null}
       </div>
 
-      <div className="wrap case-grid">
-        <div>
-          {project.blocks.map((block) => (
-            <BlockView key={block.title} block={block} />
-          ))}
-        </div>
-        <aside className="case-side">
-          <h2>At a glance</h2>
-          <dl className="meta">
-            {project.facts.map((fact) => (
-              <div key={fact.k}>
-                <dt>{fact.k}</dt>
-                <dd>{fact.v}</dd>
-              </div>
-            ))}
-          </dl>
-          <h2>Built with</h2>
-          <div className="stack">
-            {project.stack.map((item) => (
-              <span className="chip" key={item}>
-                {item}
-              </span>
-            ))}
+      <dl className="case-facts">
+        {project.facts.map((fact) => (
+          <div key={fact.k}>
+            <dt>{fact.k}</dt>
+            <dd>{fact.v}</dd>
           </div>
-          <h2>Links</h2>
-          <div className="link-list">
-            {project.links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                {link.label} <span>↗</span>
-              </a>
-            ))}
-            <button
-              type="button"
-              className="text-btn"
-              onClick={() => {
-                const url = window.location.href;
-                void navigator.clipboard.writeText(url).then(
-                  () => toast("Link copied"),
-                  () => toast(url),
-                );
-              }}
-            >
-              Copy page link
-            </button>
-          </div>
-        </aside>
+        ))}
+      </dl>
+
+      <div className="case-body">
+        <BlockView block={overview} />
       </div>
 
-      <ProjectLink slug={next.slug} className={`next-band tone-${next.tone}`}>
-        <span>Next project</span>
-        <strong>
-          {next.title} <span className="arrow">→</span>
-        </strong>
-        <em>{next.index}</em>
+      <Exhibit project={project} />
+
+      <div className="case-body">
+        {blocks.map((block) => (
+          <BlockView key={block.title} block={block} />
+        ))}
+        <section className="block">
+          <h2>Built with</h2>
+          <div>
+            <ul className="stack">
+              {project.stack.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <button type="button" className="text-link" onClick={() => copy(window.location.href, "Link copied")}>
+              <Link2 aria-hidden /> Copy page link
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <ProjectLink slug={next.slug} className={`next-room tone-${next.tone}`}>
+        <span className="next-label">Next project</span>
+        <strong>{next.title}</strong>
+        <span className="next-tagline">
+          {next.tagline} <ArrowRight aria-hidden />
+        </span>
+        <img
+          src={next.thumb}
+          srcSet={next.thumbSet}
+          sizes="(min-width: 900px) 30vw, 60vw"
+          width={next.thumbSize[0]}
+          height={next.thumbSize[1]}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </ProjectLink>
     </main>
   );
@@ -100,30 +99,37 @@ export function WorkView({ project }: { project: Project }) {
 function Media({ project }: { project: Project }) {
   const media = project.media;
   const [failed, setFailed] = useState(false);
-  if (media.kind === "video") return <Film id={media.id} title={media.title} />;
+  if (media.kind === "video") return <Film id={media.id} title={media.title} project={project} />;
   if (failed) {
     return (
-      <div className={`shot ${media.ratio} plate`} role="img" aria-label={media.alt}>
-        <span className="stage-meta">
-          <strong>{project.title}</strong>
-        </span>
+      <div className="shot plate" role="img" aria-label={media.alt}>
+        <strong>{project.title}</strong>
       </div>
     );
   }
   return (
-    <div className={`shot ${media.ratio} ${media.fit === "contain" ? "contain" : ""}`}>
-      <img src={media.src} alt={media.alt} onError={() => setFailed(true)} />
-    </div>
+    <img
+      className="shot"
+      src={media.src}
+      srcSet={media.srcSet}
+      sizes={media.ratio === "portrait" ? "(min-width: 900px) 34rem, 88vw" : "(min-width: 900px) 88vw, 100vw"}
+      width={media.size[0]}
+      height={media.size[1]}
+      alt={media.alt}
+      fetchPriority="high"
+      onError={() => setFailed(true)}
+    />
   );
 }
 
-function Film({ id, title }: { id: string; title: string }) {
-  const [playOn, setPlay] = useState(false);
-  if (playOn) {
+/** The player loads only when asked for, so the page stays light and private. */
+function Film({ id, title, project }: { id: string; title: string; project: Project }) {
+  const [playing, setPlaying] = useState(false);
+  if (playing) {
     return (
-      <div className="embed">
+      <div className="shot film">
         <iframe
-          src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
@@ -132,9 +138,19 @@ function Film({ id, title }: { id: string; title: string }) {
     );
   }
   return (
-    <button type="button" className="facade" onClick={() => setPlay(true)}>
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" />
-      <span>Play film</span>
+    <button type="button" className="shot film" onClick={() => setPlaying(true)}>
+      <img
+        src={project.thumb}
+        srcSet={project.thumbSet}
+        sizes="(min-width: 900px) 88vw, 100vw"
+        width={project.thumbSize[0]}
+        height={project.thumbSize[1]}
+        alt={project.thumbAlt}
+        fetchPriority="high"
+      />
+      <span className="btn solid">
+        Play film <Play aria-hidden />
+      </span>
     </button>
   );
 }
@@ -144,25 +160,24 @@ function BlockView({ block }: { block: Block }) {
     return (
       <section className="block">
         <h2>{block.title}</h2>
-        {block.lead ? <p className="lead">{block.lead}</p> : null}
-        {block.body.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        <div className="prose">
+          {block.lead ? <p className="lead">{block.lead}</p> : null}
+          {block.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </section>
     );
   }
   if (block.kind === "steps") {
     return (
-      <section className="block">
+      <section className="block block-steps">
         <h2>{block.title}</h2>
         <ol className="steps">
-          {block.items.map((item, index) => (
+          {block.items.map((item) => (
             <li key={item.t}>
-              <b>0{index + 1}</b>
-              <span>
-                {item.t}
-                <small>{item.d}</small>
-              </span>
+              <h3>{item.t}</h3>
+              <p>{item.d}</p>
             </li>
           ))}
         </ol>
@@ -173,7 +188,7 @@ function BlockView({ block }: { block: Block }) {
     return (
       <section className="block">
         <h2>{block.title}</h2>
-        <ul className="cards">
+        <ul className="points">
           {block.items.map((item) => (
             <li key={item.t}>
               <h3>{item.t}</h3>
@@ -187,14 +202,18 @@ function BlockView({ block }: { block: Block }) {
   return (
     <section className="block">
       <h2>{block.title}</h2>
-      <p>{block.body}</p>
-      <div className="chips">
-        {block.chips.map((chip) => (
-          <span className="swatch" key={chip.label}>
-            {chip.hex ? <i style={{ background: chip.hex }} /> : null}
-            {chip.label}
-          </span>
-        ))}
+      <div className="prose">
+        <p>{block.body}</p>
+        <ul className="swatches">
+          {block.chips.map((chip) => (
+            <li key={chip.label}>
+              <i style={chip.hex ? { background: chip.hex } : undefined} aria-hidden>
+                {chip.hex ? null : "Aa"}
+              </i>
+              {chip.label}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -202,11 +221,12 @@ function BlockView({ block }: { block: Block }) {
 
 export function MissingWork() {
   return (
-    <main id="main" className="missing wrap">
-      <p className="kicker">404</p>
-      <h1>That project isn’t on the shelf.</h1>
+    <main id="main" className="missing">
+      <h1>
+        That project isn’t on the <em>shelf.</em>
+      </h1>
       <p>The index has four works. This isn’t one of them.</p>
-      <Link to="/" hash="work" className="btn">
+      <Link to="/" hash="work" className="btn solid">
         Back to work
       </Link>
     </main>

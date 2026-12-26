@@ -1,0 +1,153 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("/fonts/dm-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/*
+ * Colour is paint. --coat-1 is the finish on the wordmark, --coat-2..5 are what
+ * turns up underneath it, and --coat-line draws the framing behind them all.
+ */
+:root {
+  --bg: #f2eee6;
+  --bg-2: #e6e0d4;
+  --ink: #1b1917;
+  --mid: #5f5850;
+  --line: #cfc7b9;
+  --vermilion: #ec4e22;
+  --accent: #b7300c;
+  --fill: #c5340e;
+  --on-fill: #fff8f0;
+
+  --coat-1: #1b1917;
+  --coat-2: #e4431a;
+  --coat-3: #eaa78f;
+  --coat-4: #dca243;
+  --coat-5: #c9c0b1;
+  --coat-line: #1b1917;
+
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --serif: "Newsreader", Georgia, serif;
+
+  --pad: 1.125rem;
+  --nav-h: 3.75rem;
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --roll: cubic-bezier(0.7, 0, 0.16, 1);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #151210;
+  --bg-2: #211c19;
+  --ink: #f0e8dc;
+  --mid: #aaa094;
+  --line: #3a332d;
+  --accent: #ff7a52;
+  --fill: #ec4e22;
+  --on-fill: #1b1210;
+
+  --coat-1: #e8451b;
+  --coat-2: #f0e8dc;
+  --coat-3: #d19a45;
+  --coat-4: #7d3a26;
+  --coat-5: #3b322c;
+  --coat-line: #f0e8dc;
+  color-scheme: dark;
+}
+/* A room painted dark in both themes: contact and footer. */
+.ink-room {
+  --bg: #1b1917;
+  --bg-2: #2a2623;
+  --ink: #f2eee6;
+  --mid: #b0a699;
+  --line: #433d37;
+  --accent: #ff7a52;
+  --fill: #ec4e22;
+  --on-fill: #1b1210;
+  --coat-1: #f2eee6;
+  --coat-2: #e4431a;
+  --coat-3: #eaa78f;
+  --coat-4: #dca243;
+  --coat-5: #5a5148;
+  --coat-line: #b0a699;
+  background: var(--bg);
+  color: var(--ink);
+}
+[data-theme="dark"] .ink-room { --bg: #0d0b0a; --bg-2: #1b1714; --line: #332c27; }
+
+@media (min-width: 760px) { :root { --pad: 1.75rem; } }
+@media (min-width: 1500px) { :root { --pad: 2.5rem; } }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mid: var(--mid);
+  --color-accent: var(--accent);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --font-serif: var(--serif);
+}
+
+/* Each project owns one wall colour, used for its room, wipe and case study. */
+.tone-cv { --tone: #1546c0; --on-tone: #f6f1e8; --tone-ink: #1546c0; }
+.tone-hm { --tone: #e59a2e; --on-tone: #1b1917; --tone-ink: #8f5502; }
+.tone-cp { --tone: #0f5c60; --on-tone: #f6f1e8; --tone-ink: #0f5c60; }
+.tone-mj { --tone: #c9263a; --on-tone: #fff6f2; --tone-ink: #b81f32; }
+[data-theme="dark"] .tone-cv { --tone-ink: #86a6ff; }
+[data-theme="dark"] .tone-hm { --tone-ink: #f0ac4c; }
+[data-theme="dark"] .tone-cp { --tone-ink: #62bcc0; }
+[data-theme="dark"] .tone-mj { --tone-ink: #ff8290; }
+
+@layer base {
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--vermilion); color: #1b1210; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  img { max-width: 100%; height: auto; }
+  button, input { font: inherit; color: inherit; }
+  em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+  h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  time { font-variant-numeric: tabular-nums; }
+}
+
+/* Measured title widths in em (Archivo 800 at 62%): whole name, longest word. */
+.tone-cv { --em-line: 6.72; --em-word: 5.6; }
+.tone-hm { --em-line: 5.1; --em-word: 3.7; }
+.tone-cp { --em-line: 6.12; --em-word: 6.12; }
+.tone-mj { --em-line: 4.68; --em-word: 2.53; }
+
+/* The poster voice: condensed, heavy, set tight. */
+.display {
+  font-size: clamp(4.4rem, 17vw, 18rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.8;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}

@@ -20,15 +20,23 @@ export type Project = {
   facts: { k: string; v: string }[];
   badge?: string;
   links: { href: string; label: string }[];
+  /** Preview image, served locally in two widths. */
   thumb: string;
+  thumbSet: string;
+  thumbSize: [width: number, height: number];
   thumbAlt: string;
-  fit: "cover" | "contain";
+  /** What was there before, and what it became. Both come from the case study. */
+  found: string;
+  rebuilt: string;
   media:
-    | { kind: "image"; src: string; alt: string; ratio: "wide" | "portrait" | "poster"; fit: "cover" | "contain" }
+    | { kind: "image"; src: string; srcSet: string; size: [number, number]; alt: string; ratio: "wide" | "portrait" }
     | { kind: "video"; id: string; title: string };
   caption?: string;
   blocks: Block[];
 };
+
+/** Canonical address: the bare domain redirects here. */
+export const SITE_URL = "https://www.chix-dev.name.ng";
 
 export const EMAIL = "chixemmy@gmail.com";
 
@@ -47,6 +55,20 @@ export const SKILLS: { title: string; items: string[] }[] = [
   { title: "Currently learning", items: ["Rust", "Ethical hacking", "Blockchain dev"] },
   { title: "Tools", items: ["Git / GitHub", "Figma", "LÖVE2D", "Claude"] },
 ];
+
+/** Which tool went into which project. Tools without an entry make no claim. */
+export const TOOL_PROJECTS: Record<string, string[]> = {
+  "React / Next.js": ["creatorverse"],
+  TypeScript: ["creatorverse"],
+  "Tailwind CSS": ["creatorverse"],
+  HTML: ["melon-jelly"],
+  "Supabase / Postgres": ["creatorverse"],
+  Lua: ["hangman-go"],
+  Vercel: ["creatorverse", "melon-jelly"],
+  Netlify: ["campuspredict"],
+  "Blockchain dev": ["campuspredict"],
+  "LÖVE2D": ["hangman-go"],
+};
 
 export const PROJECTS: Project[] = [
   {
@@ -71,15 +93,19 @@ export const PROJECTS: Project[] = [
       { href: "https://www.creatorverse.com.ng", label: "Visit live site" },
       { href: "https://x.com/creatorverse_ng", label: "Follow on X" },
     ],
-    thumb: "https://www.creatorverse.com.ng/og-image.jpg",
-    thumbAlt: "CreatorVerse NG",
-    fit: "cover",
+    thumb: "/work/creatorverse-1200.webp",
+    thumbSet: "/work/creatorverse-720.webp 720w, /work/creatorverse-1200.webp 1200w",
+    thumbSize: [1200, 630],
+    thumbAlt: "CreatorVerse NG artwork: three builders talking around a table",
+    found: "X threads and WhatsApp groups",
+    rebuilt: "One searchable place",
     media: {
       kind: "image",
-      src: "https://www.creatorverse.com.ng/og-image.jpg",
+      src: "/work/creatorverse-1200.webp",
+      srcSet: "/work/creatorverse-720.webp 720w, /work/creatorverse-1200.webp 1200w",
+      size: [1200, 630],
       alt: "CreatorVerse NG — Build. Showcase. Collaborate.",
       ratio: "wide",
-      fit: "cover",
     },
     blocks: [
       {
@@ -182,9 +208,12 @@ export const PROJECTS: Project[] = [
       { k: "Language", v: "Lua" },
     ],
     links: [{ href: "https://www.youtube.com/watch?v=tHtHFlCDyFY", label: "Watch gameplay" }],
-    thumb: "https://i.ytimg.com/vi/tHtHFlCDyFY/hqdefault.jpg",
-    thumbAlt: "HangMan GO! gameplay",
-    fit: "cover",
+    thumb: "/work/hangman-go-1228.webp",
+    thumbSet: "/work/hangman-go-720.webp 720w, /work/hangman-go-1228.webp 1228w",
+    thumbSize: [1228, 680],
+    thumbAlt: "HangMan GO! gameplay: the word “future” solved with three wrong guesses",
+    found: "Pen and paper",
+    rebuilt: "A 2D video game",
     media: { kind: "video", id: "tHtHFlCDyFY", title: "HangMan GO! gameplay" },
     blocks: [
       {
@@ -225,15 +254,19 @@ export const PROJECTS: Project[] = [
     ],
     badge: "Monad Testnet",
     links: [{ href: "https://campuspredict.netlify.app", label: "Open the app" }],
-    thumb: "/work/campuspredict.png",
-    thumbAlt: "CampusPredict app screenshot",
-    fit: "contain",
+    thumb: "/work/campuspredict-720.webp",
+    thumbSet: "/work/campuspredict-480.webp 480w, /work/campuspredict-720.webp 720w",
+    thumbSize: [720, 1007],
+    thumbAlt: "CampusPredict app: a form for pinning a new question, “Will the lecturer show up?”",
+    found: "A middleman deciding what counts",
+    rebuilt: "Votes settled on-chain",
     media: {
       kind: "image",
-      src: "/work/campuspredict.png",
+      src: "/work/campuspredict-720.webp",
+      srcSet: "/work/campuspredict-480.webp 480w, /work/campuspredict-720.webp 720w",
+      size: [720, 1007],
       alt: "CampusPredict — post a question, everyone votes, the chain settles it",
       ratio: "portrait",
-      fit: "contain",
     },
     blocks: [
       {
@@ -286,15 +319,19 @@ export const PROJECTS: Project[] = [
     ],
     badge: "Runs in your browser",
     links: [{ href: "https://chixjelly.vercel.app", label: "Open the demo" }],
-    thumb: "/work/melon-jelly-still.jpg",
+    thumb: "/work/melon-jelly-still-700.webp",
+    thumbSet: "/work/melon-jelly-still-700.webp 700w",
+    thumbSize: [700, 470],
     thumbAlt: "A translucent watermelon jelly slice",
-    fit: "cover",
+    found: "A slice of watermelon",
+    rebuilt: "A soft body you can grab",
     media: {
       kind: "image",
-      src: "/work/melon-jelly.jpg",
+      src: "/work/melon-jelly-1200.webp",
+      srcSet: "/work/melon-jelly-720.webp 720w, /work/melon-jelly-1200.webp 1200w",
+      size: [1200, 630],
       alt: "Melon Jelly — translucent ruby watermelon jelly slice with a glossy green rind",
-      ratio: "poster",
-      fit: "cover",
+      ratio: "wide",
     },
     caption: "Material Studies No. 009",
     blocks: [

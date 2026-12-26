@@ -1,0 +1,48 @@
+.exhibit { display: grid; gap: 2rem; margin-bottom: clamp(3.5rem, 7vw, 7rem); padding: clamp(2rem, 5vw, 5rem) var(--pad); background: var(--bg-2); }
+.exhibit-copy { display: grid; gap: 0.9rem; align-content: start; }
+.exhibit-copy h2 { font-size: clamp(2.8rem, 5.4vw, 6rem); font-weight: 800; font-stretch: 62%; line-height: 0.86; text-transform: uppercase; }
+.exhibit-copy p { max-width: 36ch; color: var(--mid); }
+.exhibit-body { min-width: 0; }
+@media (min-width: 900px) { .exhibit { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 8.33%; align-items: center; } }
+
+.roles { display: grid; gap: 1.2rem; }
+.roles li { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1rem; border: 1.5px solid var(--ink); transition: color 0.3s; }
+.roles li + li { margin-top: -1.5px; }
+.roles li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tone); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.5s var(--roll); }
+.roles li.is-filled { color: var(--on-tone); }
+.roles li.is-filled::before { transform: none; }
+.role-name { font-size: clamp(1.7rem, 4.4vw, 4rem); font-weight: 800; font-stretch: 62%; line-height: 1; text-transform: uppercase; }
+
+.guessing { display: grid; gap: 1.5rem; }
+.gallows { width: min(15rem, 60vw); justify-self: center; fill: none; stroke: var(--ink); stroke-width: 5; }
+.gallows > :not(:first-child) { stroke: var(--vermilion); stroke-dasharray: 120; animation: draw 0.45s var(--roll) both; }
+.guess-side { display: grid; gap: 1rem; min-width: 0; }
+.guess-letters { display: flex; gap: 0.35rem; }
+.guess-letters span { flex: 1; max-width: 4.5rem; height: 1.15em; border-bottom: 5px solid var(--ink); text-align: center; font-size: clamp(2.2rem, 5vw, 4.4rem); font-weight: 800; font-stretch: 62%; line-height: 1.1; text-transform: uppercase; }
+.guess-letters .is-missed { color: var(--accent); }
+.guess-status { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; font-weight: 600; font-size: 1.15rem; }
+.keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
+.keys button { min-height: 2.75rem; border: 1.5px solid var(--ink); background: none; font-weight: 600; text-transform: uppercase; transition: background-color 0.15s, color 0.15s; }
+.keys button:not(:disabled):hover { background: var(--ink); color: var(--bg); }
+.keys button:disabled { border-color: var(--line); color: var(--mid); }
+.keys .is-hit:disabled { background: var(--tone); border-color: var(--tone); color: var(--on-tone); }
+.keys .is-miss:disabled { text-decoration: line-through; }
+@media (min-width: 640px) { .guessing { grid-template-columns: 2fr 3fr; align-items: center; } .keys { grid-template-columns: repeat(9, 1fr); } }
+
+.ballot { max-width: 40rem; padding: 1.6rem; background: #f6eedb; color: #2b2118; rotate: 1.2deg; box-shadow: 0 1rem 2rem rgb(43 33 24 / 0.18); }
+.ballot-question { padding-bottom: 1.4rem; font-size: clamp(1.8rem, 3.6vw, 3.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.ballot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; padding-bottom: 1.1rem; }
+.ballot-row button { min-height: 5.5rem; border: 2px solid #2b2118; background: none; font-size: 3.4rem; font-weight: 800; font-stretch: 62%; line-height: 1; text-transform: uppercase; transition: background-color 0.2s, color 0.2s, opacity 0.2s; }
+.ballot-row button:hover:not(.is-shut) { background: #e59a2e; }
+.ballot-row .is-cast, .ballot-row .is-cast:hover:not(.is-shut) { background: #0f5c60; border-color: #0f5c60; color: #f6eedb; }
+.ballot-row .is-shut { opacity: 0.45; }
+.ballot-row[data-refused] { animation: refuse 0.4s var(--settle); }
+.ballot p[aria-live] { font-weight: 500; }
+
+.jelly-photo { display: grid; justify-items: center; gap: 0.5rem; }
+.exhibit:has(.jelly-photo) { --bg-2: #e9e8e5; --ink: #1b1917; --mid: #5a544d; color: var(--ink); }
+.jelly-sheet { position: relative; width: 100%; aspect-ratio: 700 / 470; cursor: grab; touch-action: pan-y; }
+.jelly-sheet:active { cursor: grabbing; }
+.jelly-sheet img { width: 100%; user-select: none; }
+.jelly-sheet.is-live img { opacity: 0; }
+.jelly-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

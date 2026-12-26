@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Studio } from "@/components/studio";
+import { THEME_COLORS } from "@/lib/theme";
 import appCss from "../styles.css?url";
 
 const themeBoot = `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");if(localStorage.getItem("sound")==="on")document.documentElement.dataset.sound="on"}catch(e){}`;
@@ -13,24 +14,21 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Chix.dev" },
-      {
-        name: "description",
-        content:
-          "Chix.dev is a software developer specializing in game development, web apps, and blockchain solutions.",
-      },
-      { name: "theme-color", content: "#F5F3EE" },
+      { name: "apple-mobile-web-app-title", content: "Chix.dev" },
+      { name: "theme-color", content: THEME_COLORS.light },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Lora:ital,wght@0,400;1,400&family=Syne:wght@500;600;700;800&display=swap",
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/fonts/archivo-var.woff2",
+        crossOrigin: "anonymous",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icon-180.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -40,10 +38,12 @@ export const Route = createRootRoute({
     </Studio>
   ),
   notFoundComponent: () => (
-    <main id="main" className="missing wrap">
-      <p className="kicker">404</p>
-      <h1>This page isn’t on the shelf.</h1>
-      <Link to="/" className="btn">
+    <main id="main" className="missing">
+      <h1>
+        This page isn’t on the <em>shelf.</em>
+      </h1>
+      <p>The address may have changed, or it was never built.</p>
+      <Link to="/" className="btn solid">
         Back home
       </Link>
     </main>

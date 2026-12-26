@@ -1,0 +1,27 @@
+.skills { padding: clamp(5rem, 11vw, 11rem) var(--pad); }
+.skills-head { display: grid; gap: 1.5rem; padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+.skills-head p { max-width: 30ch; color: var(--mid); }
+@media (min-width: 900px) {
+  .skills-head { grid-template-columns: 1fr auto; align-items: end; }
+}
+.toolset { display: grid; gap: 0.5rem; padding: 1rem 0 1.4rem; border-top: 1.5px solid var(--ink); }
+.toolset:last-child { border-bottom: 1.5px solid var(--ink); }
+.toolset h3 { font-weight: 500; font-size: 1.0625rem; }
+.toolset ul { display: flex; flex-wrap: wrap; column-gap: 0.42em; row-gap: 0.06em; font-size: clamp(2.5rem, 6.3vw, 7.4rem); font-weight: 750; font-stretch: 62%; line-height: 0.94; text-transform: uppercase; letter-spacing: -0.008em; }
+.toolset li { display: inline-flex; align-items: flex-start; }
+.tool {
+  background: linear-gradient(var(--tone-ink, var(--accent)) 0 0) 0 100% / 0 100% no-repeat, linear-gradient(var(--ink) 0 0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: background-size 0.5s var(--roll);
+}
+.toolset sup { top: 0.1em; line-height: 1; font-family: var(--mono); font-size: 0.88rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
+.toolset sup a { display: grid; place-items: center; min-width: 1.75rem; min-height: 1.75rem; color: var(--tone-ink); text-decoration: none; }
+.toolset sup a:hover { background: var(--tone); color: var(--on-tone); }
+@media (hover: hover) { .toolset li:hover .tool { background-size: 100% 100%, 100% 100%; } }
+.toolset li:focus-within .tool { background-size: 100% 100%, 100% 100%; }
+@media (min-width: 900px) {
+  .toolset { grid-template-columns: 2fr 10fr; gap: 1.5rem; align-items: baseline; padding: 0.9rem 0 1.1rem; }
+}
+@media (forced-colors: active) { .tool { background: none; color: CanvasText; } }
