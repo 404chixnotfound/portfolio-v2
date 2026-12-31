@@ -54,6 +54,24 @@ export function WorkView({ project }: { project: Project }) {
         <BlockView block={overview} />
       </div>
 
+      <div className="case-body">
+        <section className="block">
+          <h2>My contribution</h2>
+          <div className="prose">
+            <p className="lead">{project.role}</p>
+            <p>{project.contribution}</p>
+            <ul className="points outcome-points" aria-label="Project outcomes">
+              {project.outcomes.map((outcome) => (
+                <li key={outcome.t}>
+                  <h3>{outcome.t}</h3>
+                  <p>{outcome.d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+
       <Exhibit project={project} />
 
       <div className="case-body">
@@ -225,7 +243,7 @@ export function MissingWork() {
       <h1>
         That project isn’t on the <em>shelf.</em>
       </h1>
-      <p>The index has four works. This isn’t one of them.</p>
+      <p>This project isn’t listed in the index.</p>
       <Link to="/" hash="work" className="btn solid">
         Back to work
       </Link>

@@ -122,3 +122,22 @@
 .guess .slot { position: relative; }
 .guess .slot::after { content: ""; position: absolute; left: 0.03em; right: 0.05em; bottom: 0.02em; height: 0.06em; background: currentColor; transition: scale 0.3s 0.9s; }
 .guess i { display: block; font-style: normal; }
+
+/* Featured project: keep the real game menu readable rather than cropping it. */
+.room-nw { padding-top: 3.75rem; }
+.room-nw .room-title { margin: 0; font-size: clamp(4.6rem, 17vw, 14rem); padding-bottom: 1.1rem; text-wrap: balance; }
+.room-nw .room-media { grid-row: 2; margin: 0 0 1.5rem; border: 1px solid rgb(255 244 212 / 0.4); box-shadow: 0 1rem 2.6rem rgb(0 0 0 / 0.24); align-self: start; }
+.room-nw .room-media img { width: 100%; height: auto; }
+.room-nw .room-kind { flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+.room-nw .room-featured { color: #f3cf79; border: 1px solid currentColor; padding: 0.18rem 0.42rem; font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; }
+@media (min-width: 900px) {
+  .room-nw { grid-template-rows: auto 1fr; align-content: center; height: auto; padding-top: 4.5rem; padding-bottom: 4rem; }
+  .room-nw .room-title { grid-area: 1 / 1 / 2 / -1; font-size: min(17cqi, 34svh); padding-bottom: 1.8rem; }
+  .room-nw .room-copy { grid-area: 2 / 1 / 3 / 5; align-self: center; }
+  .room-nw .room-media { grid-area: 2 / 5 / 3 / -1; align-self: center; margin: 0; }
+}
+@media (max-width: 899px) {
+  .room-nw .room-title { grid-row: 1; line-height: 0.87; }
+  .room-nw .room-copy { grid-row: 3; }
+}
+@media (hover: hover) { .room-nw .room-media:hover img { transform: scale(1.02); } }

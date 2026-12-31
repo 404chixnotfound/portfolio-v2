@@ -151,3 +151,7 @@
   letter-spacing: -0.015em;
   text-transform: uppercase;
 }
+
+/* NOT WHOT uses its own card-table green as the fifth paint colour. */
+.tone-nw { --tone: #123e29; --on-tone: #fff4d4; --tone-ink: #14633e; --em-line: 4.7; --em-word: 2.8; }
+[data-theme="dark"] .tone-nw { --tone-ink: #83d7a2; }

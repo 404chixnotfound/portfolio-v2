@@ -46,3 +46,8 @@
 .jelly-sheet img { width: 100%; user-select: none; }
 .jelly-sheet.is-live img { opacity: 0; }
 .jelly-sheet canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.whot-gallery { display: grid; gap: 1.6rem; }
+.whot-gallery figure { margin: 0; min-width: 0; }
+.whot-gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.whot-gallery figcaption { margin-top: 0.5rem; color: var(--mid); font-size: 0.9rem; }

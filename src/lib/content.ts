@@ -1,4 +1,4 @@
-export type Tone = "cv" | "hm" | "cp" | "mj";
+export type Tone = "cv" | "hm" | "cp" | "mj" | "nw";
 
 export type Block =
   | { kind: "prose"; title: string; lead?: string; body: string[] }
@@ -18,6 +18,9 @@ export type Project = {
   tags: string[];
   stack: string[];
   facts: { k: string; v: string }[];
+  role: string;
+  contribution: string;
+  outcomes: { t: string; d: string }[];
   badge?: string;
   links: { href: string; label: string }[];
   /** Preview image, served locally in two widths. */
@@ -63,17 +66,83 @@ export const TOOL_PROJECTS: Record<string, string[]> = {
   "Tailwind CSS": ["creatorverse"],
   HTML: ["melon-jelly"],
   "Supabase / Postgres": ["creatorverse"],
-  Lua: ["hangman-go"],
-  Vercel: ["creatorverse", "melon-jelly"],
+  Lua: ["not-whot", "hangman-go"],
+  Vercel: ["not-whot", "creatorverse", "melon-jelly"],
   Netlify: ["campuspredict"],
   "Blockchain dev": ["campuspredict"],
-  "LÖVE2D": ["hangman-go"],
+  "LÖVE2D": ["not-whot", "hangman-go"],
 };
 
 export const PROJECTS: Project[] = [
   {
-    slug: "creatorverse",
+    slug: "not-whot",
     index: "01",
+    title: "NOT WHOT!",
+    kind: "Multiplayer card game",
+    tone: "nw",
+    tagline: "The WHOT you know, with a new deck of possibilities.",
+    summary: "A familiar card game rebuilt around online matches, special cards and player progression. Play against bots, find a table online or host one locally.",
+    description: "An indie WHOT-inspired multiplayer card game in development, built with Lua and LÖVE2D for Android and Linux.",
+    tags: ["LÖVE2D", "Lua", "Multiplayer", "Game UI"],
+    stack: ["LÖVE2D", "Lua", "Real-time multiplayer", "HTML / CSS / JavaScript"],
+    facts: [
+      { k: "Type", v: "Indie card game" },
+      { k: "Status", v: "In development" },
+      { k: "Platforms", v: "Android · Linux" },
+      { k: "Engine", v: "LÖVE2D" },
+    ],
+    role: "Indie game developer",
+    contribution: "Designed the card rules, play modes, progression and game interface, and developed the LÖVE2D/Lua game and its web showcase.",
+    outcomes: [
+      { t: "3 play modes", d: "Online, solo against computer opponents, and multiplayer over a local network." },
+      { t: "9 special cards", d: "A development-build deck with effects such as reversing direction, swapping or shielding." },
+      { t: "Player progression", d: "Profiles, levels, achievements, match history statistics and win streaks." },
+    ],
+    badge: "In development",
+    links: [{ href: "https://not-whot.vercel.app/", label: "Visit game website" }],
+    thumb: "/work/not-whot-1500.webp",
+    thumbSet: "/work/not-whot-750.webp 750w, /work/not-whot-1500.webp 1500w",
+    thumbSize: [1500, 675],
+    thumbAlt: "Development-build NOT WHOT menu with Online, Quick Play and LAN Game modes",
+    found: "A familiar WHOT card table",
+    rebuilt: "An indie multiplayer card game",
+    media: {
+      kind: "image",
+      src: "/work/not-whot-1500.webp",
+      srcSet: "/work/not-whot-750.webp 750w, /work/not-whot-1500.webp 1500w",
+      size: [1500, 675],
+      alt: "NOT WHOT game menu showing its three play modes",
+      ratio: "wide",
+    },
+    caption: "Actual development-build screenshot · Play menu",
+    blocks: [
+      {
+        kind: "prose",
+        title: "Overview",
+        lead: "Keep the familiar card-matching game, then rebuild the experience around new strategies, opponents and progression.",
+        body: ["NOT WHOT combines timed matches, familiar shapes and special cards with multiple ways to play. It is being built as an indie game, with official Android and Linux builds planned."],
+      },
+      {
+        kind: "cards",
+        title: "Game design decisions",
+        items: [
+          { t: "Familiar foundation", d: "The basic goal stays simple: empty your hand before the other players. Timers and configurable rules add variety." },
+          { t: "More ways to play", d: "Online duels, four-player matches and team games sit alongside quick play against bots and LAN matches. Private rooms are planned." },
+          { t: "Server-verified online play", d: "Online moves and in-game coins are checked by the dedicated server. Coins are virtual and have no cash value." },
+          { t: "Progress beyond a match", d: "The profile tracks levels, wins and streaks, with achievements as additional goals." },
+        ],
+      },
+      {
+        kind: "notes",
+        title: "Visual direction",
+        body: "A dark green card-table environment, cream cards, vivid red accents and gold highlights. The UI is built to feel like a game, not a generic web dashboard.",
+        chips: [{ hex: "#123e20", label: "Table green" }, { hex: "#df1e25", label: "Game red" }, { hex: "#f2db98", label: "Gold / cream" }],
+      },
+    ],
+  },
+  {
+    slug: "creatorverse",
+    index: "02",
     title: "CreatorVerse NG",
     kind: "Web platform",
     tone: "cv",
@@ -88,6 +157,13 @@ export const PROJECTS: Project[] = [
       { k: "Status", v: "Live" },
       { k: "Audience", v: "Creators" },
       { k: "Sign-in", v: "Email OTP · X" },
+    ],
+    role: "Founder · software developer",
+    contribution: "Founded the platform and built its project-first discovery and collaboration experience, with structured roles, requests and project workspaces.",
+    outcomes: [
+      { t: "77 stack keywords", d: "A curated search vocabulary plus 50+ skills and roles makes discovery more structured." },
+      { t: "3 project stages", d: "Idea, In Development and Completed distinguish pitching from active and shipped work." },
+      { t: "Live platform", d: "Project-based discovery, collaboration requests and milestone workspaces are available in one product." },
     ],
     links: [
       { href: "https://www.creatorverse.com.ng", label: "Visit live site" },
@@ -191,7 +267,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "hangman-go",
-    index: "02",
+    index: "03",
     title: "HangMan GO!",
     kind: "2D game",
     tone: "hm",
@@ -206,6 +282,13 @@ export const PROJECTS: Project[] = [
       { k: "Genre", v: "Educational word game" },
       { k: "Engine", v: "LÖVE2D" },
       { k: "Language", v: "Lua" },
+    ],
+    role: "Indie game developer",
+    contribution: "Rebuilt the classic word-guessing loop as a standalone 2D educational game using Lua and LÖVE2D.",
+    outcomes: [
+      { t: "2D playable game", d: "The pen-and-paper word guessing loop is translated into a digital game." },
+      { t: "Educational design", d: "Word guessing is presented as a repeatable practice activity." },
+      { t: "Gameplay demonstration", d: "A recorded playthrough shows the working game." },
     ],
     links: [{ href: "https://www.youtube.com/watch?v=tHtHFlCDyFY", label: "Watch gameplay" }],
     thumb: "/work/hangman-go-1228.webp",
@@ -237,7 +320,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "campuspredict",
-    index: "03",
+    index: "04",
     title: "CampusPredict",
     kind: "Web3 dApp",
     tone: "cp",
@@ -252,14 +335,21 @@ export const PROJECTS: Project[] = [
       { k: "Wallet", v: "MetaMask" },
       { k: "Contracts", v: "Solidity" },
     ],
+    role: "Web3 developer",
+    contribution: "Built the wallet-connected market creation and voting flow, integrating the frontend with a Solidity contract on Monad testnet.",
+    outcomes: [
+      { t: "1 vote per wallet", d: "The smart contract enforces the voting limit." },
+      { t: "4-stage flow", d: "Create a market, vote, resolve and verify its recorded outcome." },
+      { t: "Testnet deployment", d: "The prototype connects a wallet to the Monad testnet." },
+    ],
     badge: "Monad Testnet",
     links: [{ href: "https://campuspredict.netlify.app", label: "Open the app" }],
     thumb: "/work/campuspredict-720.webp",
     thumbSet: "/work/campuspredict-480.webp 480w, /work/campuspredict-720.webp 720w",
     thumbSize: [720, 1007],
     thumbAlt: "CampusPredict app: a form for pinning a new question, “Will the lecturer show up?”",
-    found: "A middleman deciding what counts",
-    rebuilt: "Votes settled on-chain",
+    found: "Campus questions without a public record",
+    rebuilt: "Votes and outcomes recorded on-chain",
     media: {
       kind: "image",
       src: "/work/campuspredict-720.webp",
@@ -274,7 +364,7 @@ export const PROJECTS: Project[] = [
         title: "Overview",
         lead: "A decentralized prediction market for campus life, running on the Monad testnet. Ask a question, let people call it, and settle it on-chain.",
         body: [
-          "Anyone can create a market, anyone can vote, and every action is on-chain and verifiable — no middleman deciding what counts.",
+          "Anyone can create a market, anyone can vote, and votes and outcomes are recorded on-chain and verifiable. Market creators resolve the result after the deadline.",
         ],
       },
       {
@@ -301,7 +391,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "melon-jelly",
-    index: "04",
+    index: "05",
     title: "Melon Jelly",
     kind: "WebGPU toy",
     tone: "mj",
@@ -316,6 +406,13 @@ export const PROJECTS: Project[] = [
       { k: "Series", v: "Material Studies No. 009" },
       { k: "Physics", v: "XPBD, CPU" },
       { k: "Needs", v: "A WebGPU browser" },
+    ],
+    role: "Creative developer",
+    contribution: "Built the interactive browser simulation, combining position-based soft-body physics and native WebGPU materials with mouse and touch input.",
+    outcomes: [
+      { t: "Real-time soft body", d: "A tetrahedral XPBD simulation responds to grabbing, stretching and release." },
+      { t: "2 input modes", d: "Mouse and touch interaction with adjustable firmness and damping." },
+      { t: "1 HTML file", d: "The standalone WebGPU experiment ships as a single self-contained document." },
     ],
     badge: "Runs in your browser",
     links: [{ href: "https://chixjelly.vercel.app", label: "Open the demo" }],

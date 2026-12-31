@@ -120,3 +120,6 @@
   .next-room.tone-cp img { width: 27vw; right: 8vw; }
   .next-room:hover img { transform: translateY(0); }
 }
+
+.outcome-points { margin-top: 0.25rem; }
+.outcome-points h3 { color: var(--tone-ink); }

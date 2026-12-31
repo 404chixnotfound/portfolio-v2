@@ -4,6 +4,7 @@ import { ProjectLink } from "@/components/project-link";
 import { PROJECTS, type Project } from "@/lib/content";
 
 const SIZES: Record<Project["tone"], string> = {
+  nw: "(min-width: 900px) 62vw, 100vw",
   cv: "(min-width: 900px) 64vw, 100vw",
   hm: "(min-width: 900px) 60vw, 100vw",
   cp: "(min-width: 900px) 34vw, 70vw",
@@ -106,6 +107,7 @@ function Room({ project }: { project: Project }) {
           <p className="room-kind">
             <span>{project.index}</span>
             {project.kind}
+            {project.slug === "not-whot" && <span className="room-featured">Latest project</span>}
           </p>
           <p className="room-text">{project.summary}</p>
           <ul className="tags" aria-label="Built with">

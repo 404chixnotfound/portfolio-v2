@@ -7,6 +7,22 @@ import { RoleBoard } from "./role-board";
 
 /** One small working piece per project, each built from a rule in its case study. */
 const EXHIBITS: Record<string, { title: string; note: string; body: ReactNode }> = {
+  "not-whot": {
+    title: "Inside the deck",
+    note: "Actual development-build screenshots: the familiar playing cards and the new special-card deck.",
+    body: (
+      <div className="whot-gallery">
+        <figure>
+          <img src="/work/not-whot-playing-1200.webp" width={1200} height={540} loading="lazy" decoding="async" alt="Playing-card deck with red circles and blue triangles" />
+          <figcaption>Playing cards</figcaption>
+        </figure>
+        <figure>
+          <img src="/work/not-whot-special-1200.webp" width={1200} height={540} loading="lazy" decoding="async" alt="Special-card deck from NOT WHOT" />
+          <figcaption>Special cards</figcaption>
+        </figure>
+      </div>
+    ),
+  },
   creatorverse: {
     title: "Accept a request, fill the role",
     note: "A sketch of the rule, not live data. On CreatorVerse, a role marks itself filled when its request is accepted.",

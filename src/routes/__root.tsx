@@ -1,6 +1,5 @@
 import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Studio } from "@/components/studio";
 import { THEME_COLORS } from "@/lib/theme";
@@ -59,7 +58,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         <PreviewHostBridge />
-        <AuthProvider>{children}</AuthProvider>
+        {children}
         <Scripts />
       </body>
     </html>
