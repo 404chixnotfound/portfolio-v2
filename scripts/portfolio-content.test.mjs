@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { PROJECTS, getProject, nextProject, TOOL_PROJECTS } from "../src/lib/content.ts";
+import { PROJECTS, getProject, nextProject, TOOL_PROJECTS, SOCIALS } from "../src/lib/content.ts";
 
 test("selected work has unique sequential indices and a featured NOT WHOT case study", () => {
   assert.equal(PROJECTS[0].slug, "not-whot");
@@ -28,4 +28,11 @@ test("all project media and linked skill references exist", () => {
   for (const slugs of Object.values(TOOL_PROJECTS)) {
     for (const slug of slugs) assert.ok(getProject(slug), slug);
   }
+});
+
+test("GitHub profile links use the correct account", () => {
+  const profile = "https://github.com/404chixnotfound";
+  assert.equal(SOCIALS.find((social) => social.label === "GitHub")?.href, profile);
+  const wrap = readFileSync(new URL("../src/wrap/wrap.html", import.meta.url), "utf8");
+  assert.ok(wrap.includes(`href="${profile}"`));
 });

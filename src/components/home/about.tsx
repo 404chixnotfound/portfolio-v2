@@ -17,7 +17,7 @@ export function About() {
 
       <div className="about-grid">
         <p className="about-lead reveal">
-          I’m a software developer who treats code like both a tool and a <em>canvas.</em>
+          I’m Emmanuel Chukwuma, a software developer who treats code like both a tool and a <em>canvas.</em>
         </p>
         <dl className="facts reveal">
           <div>
