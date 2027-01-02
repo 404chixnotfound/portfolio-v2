@@ -42,7 +42,7 @@ export function Footer({ onJelly }: { onJelly: () => void }) {
         <Wordmark finish="clean" manual strata={strata} />
       </div>
       <div className="footer-bar">
-        <p>© 2026 chixnotfound</p>
+        <p>© {new Date().getUTCFullYear()} chixnotfound</p>
         <ul>
           {SOCIALS.map((social) => (
             <li key={social.href}>
