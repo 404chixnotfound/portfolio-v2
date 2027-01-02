@@ -26,6 +26,7 @@
   scroll-padding-inline: var(--pad);
   scrollbar-width: none;
 }
+.wrapband-photos:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .wrapband-photos::-webkit-scrollbar { display: none; }
 .wrapband-photos li { flex: none; scroll-snap-align: start; }
 .wrapband-photos img { display: block; width: auto; height: clamp(13rem, 25vw, 27rem); }

@@ -28,7 +28,7 @@ export function WrapBand() {
           </a>
         </div>
       </div>
-      <ul className="wrapband-photos">
+      <ul className="wrapband-photos" tabIndex={0} role="region" aria-label="Wrap 2026 photos">
         {PHOTOS.map((photo) => (
           <li key={photo.src}>
             <figure>
