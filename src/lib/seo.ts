@@ -7,12 +7,14 @@ export function pageHead({
   path,
   type = "website",
   schema,
+  image = "/og.jpg",
 }: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
   schema?: object;
+  image?: string;
 }) {
   const url = `${SITE_URL}${path}`;
   return {
@@ -24,8 +26,11 @@ export function pageHead({
       { property: "og:type", content: type },
       { property: "og:url", content: url },
       { property: "og:site_name", content: "Chix.dev" },
-      { property: "og:image", content: `${SITE_URL}/og.jpg` },
+      { property: "og:image", content: `${SITE_URL}${image}` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: `${SITE_URL}${image}` },
       ...(schema ? [{ "script:ld+json": schema }] : []),
     ],
     links: [{ rel: "canonical", href: url }],

@@ -20,6 +20,7 @@ export const Route = createFileRoute("/work/$slug")({
       description: project.description,
       path: `/work/${project.slug}`,
       type: "article",
+      image: `/og/${project.slug}.jpg`,
       schema: projectSchema(project),
     });
   },
