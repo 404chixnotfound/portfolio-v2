@@ -401,6 +401,15 @@ body{font-size:1.0625rem;line-height:1.5}
 .s.before{transform:none;clip-path:inset(0 100% 0 0)}
 .s.on{clip-path:inset(0);opacity:1;z-index:1;transition:clip-path .6s cubic-bezier(.7,0,.16,1),visibility 0s}
 @media (prefers-reduced-motion:reduce){.s,.s.before{clip-path:none}}
+/* Small text keeps full AA contrast in the orange and red palettes. */
+[data-c="blue"],[data-c="pink"]{--mid:var(--ink)}
+[data-c="blue"] .kicker,[data-c="blue"] .btn.ghost:hover,[data-c="blue"] .socials a:hover span{color:var(--ink)}
+[data-c="blue"] .kicker.blink::after{background:var(--ink)}
+[data-c="blue"] .mail-card p,[data-c="blue"] .mail-card .btn,[data-c="blue"] .mail-card .btn.ghost:hover{color:#100e0d}
+[data-c="blue"] .mail-card .btn:not(.ghost):hover{color:#fff8f0;background:#100e0d}
+[data-c="blue"] .mail-card .addr:hover{color:#100e0d}
+[data-c="pink"] .kicker,[data-c="pink"] .btn.ghost:hover{color:var(--ink)}
+[data-c="teal"] .kicker{color:#ffd17e}
 </style>
 </head>
 <body>
