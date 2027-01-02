@@ -23,6 +23,18 @@ export function Studio({ children }: { children: ReactNode }) {
   const [wipe, setWipe] = useState<Wipe | null>(null);
   const [clock, setClock] = useState("--:--");
   const lock = useRef(false);
+  const searchTrigger = useRef<HTMLElement | null>(null);
+  const openSearch = useCallback(() => {
+    const header = document.querySelector<HTMLElement>('header button[aria-label="Search"]');
+    searchTrigger.current = header;
+    setSearch(true);
+  }, []);
+  const restoreSearchFocus = useCallback(() => {
+    requestAnimationFrame(() => {
+      const trigger = searchTrigger.current;
+      (trigger?.isConnected ? trigger : document.querySelector<HTMLElement>('header button[aria-label="Search"]'))?.focus({ preventScroll: true });
+    });
+  }, []);
 
   const notify = useCallback((text: string, jelly = false) => {
     const id = Date.now();
@@ -57,9 +69,9 @@ export function Studio({ children }: { children: ReactNode }) {
           () => notify(value),
         );
       },
-      openSearch: () => setSearch(true),
+      openSearch,
     }),
-    [navigate, notify],
+    [navigate, notify, openSearch],
   );
 
   const jelly = useCallback(() => {
@@ -176,7 +188,8 @@ export function Studio({ children }: { children: ReactNode }) {
       const typing = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSearch((open) => !open);
+        if (search) setSearch(false);
+        else openSearch();
         return;
       }
       if (typing || event.metaKey || event.ctrlKey || event.altKey || event.key.length !== 1) return;
@@ -192,7 +205,7 @@ export function Studio({ children }: { children: ReactNode }) {
       window.removeEventListener("pointerover", onOver);
       window.removeEventListener("keydown", onKey);
     };
-  }, [jelly]);
+  }, [jelly, search, openSearch]);
 
   const go = (hash: string) => {
     setSearch(false);
@@ -207,6 +220,7 @@ export function Studio({ children }: { children: ReactNode }) {
   return (
     <StudioContext.Provider value={api}>
       <ClockContext.Provider value={clock}>
+        <div inert={search} style={{ display: "contents" }}>
         <a className="skip" href="#main">
           Skip to content
         </a>
@@ -232,7 +246,8 @@ export function Studio({ children }: { children: ReactNode }) {
           </div>
         ) : null}
 
-        <SearchDialog open={search} onOpenChange={setSearch} go={go} />
+        </div>
+        <SearchDialog open={search} onOpenChange={setSearch} go={go} restoreFocus={restoreSearchFocus} />
 
         {wipe && wipeProject ? (
           <div className={`wipe tone-${wipeProject.tone} is-${wipe.phase}`} aria-hidden>

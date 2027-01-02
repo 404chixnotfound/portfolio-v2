@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Command } from "cmdk";
+import * as Dialog from "@radix-ui/react-dialog";
 import { EMAIL, PROJECTS, SOCIALS } from "@/lib/content";
 import { useStudio } from "@/lib/studio-context";
 import { toggleTheme } from "@/lib/theme";
@@ -8,24 +9,33 @@ export function SearchDialog({
   open,
   onOpenChange,
   go,
+  restoreFocus,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   go: (hash: string) => void;
+  restoreFocus: () => void;
 }) {
   const navigate = useNavigate();
   const { copy } = useStudio();
   const close = () => onOpenChange(false);
   return (
-    <Command.Dialog
-      open={open}
-      onOpenChange={onOpenChange}
-      label="Search the portfolio"
-      overlayClassName="cmdk-overlay"
-      contentClassName="cmdk-dialog"
-      loop
-    >
-      <Command.Input placeholder="Jump to a project, page, or action" />
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="cmdk-overlay" />
+        <Dialog.Content
+          className="cmdk-dialog"
+          aria-label="Search the portfolio"
+          aria-modal="true"
+          aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            restoreFocus();
+          }}
+        >
+          <Dialog.Title className="sr-only">Search the portfolio</Dialog.Title>
+          <Command label="Search projects, pages and actions" loop>
+      <Command.Input aria-label="Search projects, pages and actions" placeholder="Jump to a project, page, or action" />
       <Command.List>
         <Command.Empty>Nothing matches. Try a project name, or “email”.</Command.Empty>
         <Command.Group heading="Projects">
@@ -94,6 +104,9 @@ export function SearchDialog({
           ))}
         </Command.Group>
       </Command.List>
-    </Command.Dialog>
+          </Command>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
