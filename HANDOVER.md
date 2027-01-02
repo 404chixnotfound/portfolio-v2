@@ -12,6 +12,5 @@ Run: `npm install`, then `npm run dev` (http://localhost:8080).
 1. Look at every section below the hero, all case studies, dark theme, tablet and phone. Only the desktop light hero has been seen rendered.
 2. Click-test menu, search, theme, page wipe, exhibits, keyboard, reduced motion.
 3. `/wrap` (`src/wrap/wrap.html`) still has its old design.
-4. New favicon, share image (`public/og.jpg`) and app icon (`public/__grok/icon-180.png`).
-5. The installed app is named "Grok App": `renderWebManifest` in `scripts/grok-pwa-shared.mjs`.
+4. New favicon, share image (`public/og.jpg`) and app icon (`public/icon-180.png`).
 6. Re-run lint and tests against the baseline: lint 1 error, scripts tests 16 of 197 failing, src tests 59 of 59 passing, all before this work.
