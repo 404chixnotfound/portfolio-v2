@@ -44,6 +44,7 @@ export const HOME_SCHEMA = {
   "@graph": [
     {
       ...author,
+      image: `${SITE_URL}/icon-512.png`,
       alternateName: "chixnotfound",
       jobTitle: "Software developer",
       email: `mailto:${EMAIL}`,
@@ -72,9 +73,10 @@ export function projectSchema(project: Project) {
     description: project.description,
     genre: project.kind,
     keywords: project.stack.join(", "),
-    image: `${SITE_URL}${project.thumb}`,
+    image: `${SITE_URL}/og/${project.slug}.jpg`,
     url: `${SITE_URL}/work/${project.slug}`,
     sameAs: project.links.map((link) => link.href),
     author,
+    creator: { "@id": author["@id"] },
   };
 }
