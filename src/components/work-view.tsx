@@ -238,6 +238,7 @@ function BlockView({ block }: { block: Block }) {
 }
 
 export function MissingWork() {
+  const { openSearch } = useStudio();
   return (
     <main id="main" className="missing">
       <h1>
@@ -245,8 +246,9 @@ export function MissingWork() {
       </h1>
       <p>This project isn’t listed in the index.</p>
       <Link to="/" hash="work" className="btn solid">
-        Back to work
+        Selected work
       </Link>
+      <button type="button" className="btn" onClick={openSearch}>Search</button>
     </main>
   );
 }

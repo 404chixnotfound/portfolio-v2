@@ -9,7 +9,7 @@ export const Route = createFileRoute("/work/$slug")({
     if (!project) {
       return {
         meta: [
-          { title: "Not found — Chix.dev" },
+          { title: "Page not found — Chix.dev" },
           { name: "description", content: "That project isn’t on the shelf." },
           { name: "robots", content: "noindex" },
         ],
